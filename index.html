@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEALTHIFY | Your Wellness Companion</title>
+
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f9f6;
+ color:#263c32;
+}
+header{
+ background:white;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ box-shadow:0 2px 12px #00000008;
+}
+.logo{font-size:25px;font-weight:bold;color:#176b48}
+.logo span{color:#91bba1}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+ text-decoration:none;color:#365345;
+ font-size:14px;font-weight:600;
+}
+nav a:hover{color:#168153}
+
+.banner{
+ margin:25px auto;
+ width:90%;
+ border-radius:20px;
+ padding:45px 7%;
+ background:linear-gradient(120deg,#dcefe3,#eff8f1);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+.banner h1{font-size:38px;margin:0 0 12px}
+.banner p{line-height:1.7;color:#587064;max-width:480px}
+.banner .tag{
+ color:#16734b;font-weight:bold;
+ letter-spacing:2px;font-size:12px;
+}
+.banner-art{font-size:85px}
+
+button{
+ border:0;background:#19764e;color:white;
+ padding:12px 20px;border-radius:9px;
+ cursor:pointer;font-weight:bold;
+}
+button:hover{background:#105c3b}
+
+section{padding:28px 7%}
+.heading{text-align:center;margin-bottom:25px}
+.heading h2{font-size:27px;margin-bottom:8px}
+.heading p{color:#74857b}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+}
+.card{
+ background:white;
+ border:1px solid #e8eee9;
+ border-radius:15px;
+ padding:22px;
+ box-shadow:0 5px 18px #163d2910;
+}
+.card h3{margin-top:5px}
+.card p{color:#718078;line-height:1.6;font-size:14px}
+.emoji{font-size:32px}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:8px 0 15px;
+ border:1px solid #dce6df;
+ border-radius:8px;
+ font-size:14px;
+ background:white;
+}
+label{font-size:13px;font-weight:bold}
+.result{
+ background:#eef7f0;
+ padding:14px;
+ border-radius:9px;
+ margin-top:13px;
+ font-size:14px;
+ line-height:1.7;
+}
+.reminder{
+ background:#e8f4eb;
+ border-radius:12px;
+ padding:18px;
+ margin-top:20px;
+ line-height:1.7;
+}
+footer{
+ background:#174a36;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:30px;
+}
+footer p{color:#d1e5d8;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🌿 HEALTHIFY</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#monitor">Health</a>
+  <a href="#teeth">Teeth</a>
+  <a href="#weekly">Checkup</a>
+  <a href="#diet">Diet</a>
+  <a href="#questions">Ask Us</a>
+ </nav>
+</header>
+
+<!-- BANNER -->
+<div class="banner" id="home">
+ <div>
+  <div class="tag">YOUR PERSONAL WELLNESS COMPANION</div>
+  <h1>Take Care of Your Health.</h1>
+  <p>
+   A healthier life starts with small steps.
+   Monitor your wellness, maintain healthy habits
+   and stay informed about your body.
+  </p>
+  <button onclick="document.getElementById('monitor').scrollIntoView()">
+   Explore Healthify →
+  </button>
+ </div>
+ <div class="banner-art">🌱</div>
+</div>
+
+<!-- HEALTH MONITOR -->
+<section id="monitor">
+ <div class="heading">
+  <h2>❤️ Health Monitoring</h2>
+  <p>Record readings from your health monitoring devices.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🩺</div>
+   <h3>Blood Pressure</h3>
+   <label>Systolic (mmHg)</label>
+   <input type="number" id="sys" placeholder="Enter reading">
+   <label>Diastolic (mmHg)</label>
+   <input type="number" id="dia" placeholder="Enter reading">
+   <button onclick="saveBP()">Save Reading</button>
+   <div class="result" id="bpResult">No reading recorded.</div>
+  </div>
+
+  <div class="card">
+   <div class="emoji">💓</div>
+   <h3>Heart Rate</h3>
+   <label>Pulse (BPM)</label>
+   <input type="number" id="pulse" placeholder="Enter reading">
+   <button onclick="savePulse()">Save Reading</button>
+   <div class="result" id="pulseResult">No reading recorded.</div>
+  </div>
+ </div>
+
+ <div class="reminder">
+  <b>Important:</b> Enter actual readings from suitable devices.
+  Healthify does not measure vital signs or diagnose medical conditions.
+  A healthcare professional can help interpret your readings.
+ </div>
+</section>
+
+<!-- TEETH CHECKUP -->
+<section id="teeth">
+ <div class="heading">
+  <h2>🦷 Dental & Teeth Checkup</h2>
+  <p>Take a moment to review your oral hygiene habits.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">😁</div>
+   <h3>Daily Oral Hygiene</h3>
+
+   <label>Do you brush twice daily?</label>
+   <select id="brush">
+    <option value="">Select</option>
+    <option>Yes</option>
+    <option>Sometimes</option>
+    <option>No</option>
+   </select>
+
+   <label>Do you clean between your teeth?</label>
+   <select id="clean">
+    <option value="">Select</option>
+    <option>Yes</option>
+    <option>Sometimes</option>
+    <option>No</option>
+   </select>
+
+   <button onclick="dentalHabits()">Review Habits</button>
+   <div class="result" id="dentalResult">
+    Your oral hygiene reflection will appear here.
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🦷</div>
+   <h3>Dental Concerns</h3>
+
+   <label>Have you noticed any of these?</label>
+   <select id="dentalConcern">
+    <option value="">Select an observation</option>
+    <option>No concerns</option>
+    <option>Tooth sensitivity</option>
+    <option>Tooth pain</option>
+    <option>Bleeding gums</option>
+    <option>Mouth sores</option>
+    <option>Swelling</option>
+    <option>Other concerns</option>
+   </select>
+
+   <button onclick="dentalConcernCheck()">Submit Checkup</button>
+   <div class="result" id="concernResult">
+    Your checkup record will appear here.
+   </div>
+  </div>
+ </div>
+
+ <div class="reminder">
+  <b>Dental reminder:</b> Brush gently twice daily with fluoride
+  toothpaste, clean between your teeth and arrange routine dental
+  visits. If you notice pain, bleeding or swelling, consult a dentist.
+  Facial swelling with difficulty breathing or swallowing needs
+  emergency medical care.
+ </div>
+</section>
+
+<!-- WEEKLY CHECKUP -->
+<section id="weekly">
+ <div class="heading">
+  <h2>📅 Weekly Wellness Checkup</h2>
+  <p>Review your everyday health habits.</p>
+ </div>
+
+ <div class="card">
+  <label>Energy level</label>
+  <select id="energy">
+   <option value="">Choose</option>
+   <option>Very good</option>
+   <option>Good</option>
+   <option>Okay</option>
+   <option>Low</option>
+  </select>
+
+  <label>Sleep quality</label>
+  <select id="sleep">
+   <option value="">Choose</option>
+   <option>Restful</option>
+   <option>Sometimes disturbed</option>
+   <option>Not restful</option>
+  </select>
+
+  <label>Physical activity</label>
+  <select id="activity">
+   <option value="">Choose</option>
+   <option>Most days</option>
+   <option>Some days</option>
+   <option>Rarely</option>
+  </select>
+
+  <label>Water intake habits</label>
+  <select id="water">
+   <option value="">Choose</option>
+   <option>Regularly drink water</option>
+   <option>Sometimes forget</option>
+   <option>Often forget</option>
+  </select>
+
+  <button onclick="weeklyCheck()">Complete Checkup</button>
+  <div class="result" id="weeklyResult">
+   Your weekly reflection will appear here.
+  </div>
+ </div>
+</section>
+
+<!-- DIET -->
+<section id="diet">
+ <div class="heading">
+  <h2>🥗 Healthy Food & Diet</h2>
+  <p>Simple balanced food ideas for everyday life.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🌅</div>
+   <h3>Breakfast</h3>
+   <p>Poha, oats, milk, curd, seasonal fruits or vegetable upma.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🍛</div>
+   <h3>Lunch</h3>
+   <p>Roti, rice, dal, vegetables, curd and salad.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🌙</div>
+   <h3>Dinner</h3>
+   <p>Rice or roti with dal, vegetables and a protein-rich food.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🍎</div>
+   <h3>Healthy Snacks</h3>
+   <p>Seasonal fruits, roasted chana, nuts and curd.</p>
+  </div>
+ </div>
+
+ <div class="reminder">
+  <b>Healthy tip:</b> Enjoy a variety of foods, eat regular balanced
+  meals and drink water throughout the day. Individual nutritional
+  needs can vary.
+ </div>
+</section>
+
+<!-- QUESTIONS -->
+<section id="questions">
+ <div class="heading">
+  <h2>🔎 Ask Healthify</h2>
+  <p>Have a question about health, fitness or nutrition?</p>
+ </div>
+
+ <div class="card">
+  <label>Type your question</label>
+  <input id="question" placeholder="Example: Why is sleep important?">
+  <button onclick="askQuestion()">Find Answer</button>
+  <div class="result" id="answer">
+   Your answer will appear here.
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2>🌿 HEALTHIFY</h2>
+ <p>Healthy Habits • Healthy Living • Healthy Future</p>
+ <p>Educational wellness platform. Not a medical device
+ or a substitute for professional healthcare.</p>
+ <small>© 2026 HEALTHIFY</small>
+</footer>
+
+<script>
+
+function saveBP(){
+ let s=Number(document.getElementById("sys").value);
+ let d=Number(document.getElementById("dia").value);
+
+ if(!Number.isInteger(s)||!Number.isInteger(d)||
+ s<40||s>300||d<20||d>200){
+ alert("Enter valid readings.");return;
+ }
+
+ document.getElementById("bpResult").innerHTML=
+ "Recorded: <b>"+s+"/"+d+" mmHg</b><br>"+
+ "Saved for personal tracking. This is not a diagnosis.";
+}
+
+function savePulse(){
+ let p=Number(document.getElementById("pulse").value);
+
+ if(!Number.isInteger(p)||p<20||p>250){
+ alert("Enter a valid reading.");return;
+ }
+
+ document.getElementById("pulseResult").innerHTML=
+ "Recorded: <b>"+p+" BPM</b><br>"+
+ "Saved for personal tracking. This is not a diagnosis.";
+}
+
+function dentalHabits(){
+ let b=document.getElementById("brush").value;
+ let c=document.getElementById("clean").value;
+
+ if(!b||!c){alert("Complete both questions.");return;}
+
+ document.getElementById("dentalResult").innerHTML=
+ "<b>Your oral hygiene reflection</b><br>"+
+ "Brushing: "+b+"<br>"+
+ "Between-teeth cleaning: "+c+
+ "<br>Try to maintain a consistent oral hygiene routine.";
+}
+
+function dentalConcernCheck(){
+ let c=document.getElementById("dentalConcern").value;
+ if(!c){alert("Select an observation.");return;}
+
+ document.getElementById("concernResult").innerHTML=
+ "Observation recorded: <b>"+c+"</b><br>"+
+ (c==="No concerns"?
+ "Continue your daily oral hygiene and routine dental visits.":
+ "Consider arranging a dental examination. This website cannot identify or diagnose dental problems.");
+}
+
+function weeklyCheck(){
+ let ids=["energy","sleep","activity","water"];
+ let names=["Energy","Sleep","Activity","Hydration"];
+ let values=ids.map(id=>document.getElementById(id).value);
+
+ if(values.some(v=>!v)){
+ alert("Please complete all questions.");return;
+ }
+
+ let output="<b>Your weekly wellness reflection</b><br>";
+ names.forEach((n,i)=>output+=n+": "+values[i]+"<br>");
+ output+="Keep developing healthy daily habits.";
+
+ document.getElementById("weeklyResult").innerHTML=output;
+}
+
+const faqs=[
+ ["sleep","Sleep helps your body rest and supports learning, memory and mood."],
+ ["water","Drink water regularly. Your needs vary with weather, activity and individual health."],
+ ["protein","Dal, beans, milk, curd, eggs and nuts are examples of protein-rich foods."],
+ ["breakfast","Try a balanced breakfast with grains, fruits and a protein-rich food."],
+ ["exercise","Walking, cycling, dancing and sports are enjoyable ways to stay active."],
+ ["diet","A balanced diet includes fruits, vegetables, grains, protein foods and dairy or alternatives."],
+ ["teeth","Brush twice daily with fluoride toothpaste and clean between your teeth. Visit a dentist regularly."],
+ ["blood pressure","Blood pressure measures the force of blood against artery walls. A healthcare professional can interpret your readings."],
+ ["heart","Your heart pumps blood around your body. A pulse reading alone cannot diagnose a heart condition."],
+ ["stress","Relaxation, regular sleep, enjoyable activities and talking with someone you trust may help manage stress."],
+ ["yoga","Yoga can support flexibility, balance and relaxation."],
+ ["hygiene","Daily personal hygiene habits help support general health."]
+];
+
+function askQuestion(){
+ let q=document.getElementById("question").value.toLowerCase().trim();
+
+ if(!q){
+ document.getElementById("answer").innerHTML="Please type a question.";
+ return;
+ }
+
+ let found=faqs.find(item=>q.includes(item[0]));
+
+ document.getElementById("answer").innerHTML=found?
+ "<b>Healthify says:</b><br>"+found[1]:
+ "Sorry, this question is not in our basic FAQ library yet. For personal health concerns, please consult a qualified healthcare professional.";
+}
+
+</script>
+</body>
+</html>
